@@ -1,0 +1,149 @@
+% Do not change document class, margins, fonts, etc.
+\documentclass[a4paper,oneside,bibliography=totoc]{scrartcl}
+
+
+% some useful packages (add more as needed)
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{latexsym}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{algorithm} % you can modify the algorithm style to your liking
+\usepackage{algorithmic}
+\usepackage{csquotes}
+\renewcommand{\algorithmiccomment}[1]{\hfill\textit{// #1}}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage[colorlinks,citecolor=Green]{hyperref} % you may change/remove the colors
+\usepackage{lipsum} % you do not need this
+\usepackage{environ}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.gates.logic.US,shapes.gates.logic.IEC,automata,arrows, backgrounds}
+\usepackage{natbib}
+\bibliographystyle{chicagoa}
+\setcitestyle{authoryear,round,semicolon,aysep={},yysep={,}} \let\cite\citep
+
+% example enviroments and commands (add more as needed)
+\newtheorem{definition}{Definition} \newtheorem{proposition}{Proposition}
+
+\newcommand\todo[1]{\textcolor{red}{\framebox{\footnotesize TODO}\expandafter\ifx\expandafter\relax\detokenize{#1}\relax\else\ #1\fi}}
+
+
+% DO NOT MODIFY
+\newlength\oldparskip
+\NewEnviron{answer}[1][8cm]{%
+  \sbox{0}{\parbox[t][#1][t]{0.99\linewidth}{%
+      \setlength{\oldparskip}{\parskip}%
+      \setlength{\parskip}{.5em}%
+      \BODY%
+      ~%
+      \setlength{\parskip}{\oldparskip}%
+    }}%
+
+  \begin{tikzpicture}
+    % inner sep restores the \fbox padding
+    \node[inner sep=\fboxsep, outer sep=0pt] (A) {\usebox{0}};
+    % border thickness like \fboxrule
+    \draw[line width=\fboxrule] (A.south west) rectangle (A.north east);
+  \end{tikzpicture}%
+  \vskip\baselineskip
+}
+
+
+\begin{document}
+
+\title{ML26, Assignment 3}
+\author{Selma Nezihoglu (snezihog, 2390917)\\
+  Abhaykumar Narendrakumar Monasara (amonasar, S2188510)}
+\date{\today}
+
+\maketitle
+
+\section*{Task 1a) and 1b)}
+\begin{answer}[19.5cm]
+  % YOUR ANSWER HERE
+\end{answer}
+
+
+
+\section*{Task 1c)}
+\begin{answer}[14.5cm]
+% YOUR ANSWER HERE
+\end{answer}
+
+
+\section*{Task 1d)}
+\begin{answer}[2.5cm]
+  % YOUR ANSWER HERE
+\end{answer}
+
+\section*{Task 2a)}
+\begin{answer}[19.5cm]
+  % YOUR ANSWER HERE
+\end{answer}
+
+\section*{Task 2c)}
+\begin{answer}[19.5cm]
+  % YOUR ANSWER HERE
+\end{answer}
+
+
+\section*{Task 2d)}
+\begin{answer}[15.5cm]
+  % YOUR ANSWER HERE
+\end{answer}
+
+\section*{Task 2e)}
+\begin{answer}[19.5cm]
+  % YOUR ANSWER HERE
+\end{answer}
+
+
+\section*{Task 2f)}
+\begin{answer}[15.5cm]
+  % YOUR ANSWER HERE
+\end{answer}
+
+\section*{Task 3a)}
+\begin{answer}[15.5cm]
+K-means clustering with $k=5$ reveals a clear geographic structure in the 2,575 locations, although some regions contain mixed cluster assignments. The cluster profiles provide further insight into these patterns. Cluster 1 is characterized by high temperatures (standardized means of approximately 1.32--1.36) and slightly below-average rainfall (-0.31). Cluster 2 is markedly colder (-1.54 to -1.61) and drier (-0.53), whereas cluster 4 is cooler (-0.66 to -0.72) but considerably wetter (1.61). Clusters 0 and 3 have more moderate profiles. These differences suggest that temperature and rainfall contribute to the geographic clustering, although the clusters cannot be interpreted as distinct climate zones based on these results alone.
+
+\begin{center}
+\includegraphics[width=0.70\linewidth]{python/review_outputs/task3/jupyter-kernel/figure_01_cell_03.png}
+
+Geographic locations colored by their original five-cluster assignments.
+\end{center}
+\end{answer}
+
+\section*{Task 3b)}
+\begin{answer}[15.5cm]
+The scatterplot of the first two left singular-vector coordinates shows some separation between the five original clusters, but they are not fully distinct. Several groups overlap near the centre, while others extend into more separated regions of the projection. This indicates that the first two coordinates capture some of the structure in the clustering, but cannot represent all differences in the original 48-dimensional feature space. The isolated points are observations at the edges of the projection and cannot be considered anomalous based on this plot alone. The signs of singular vectors are arbitrary, so the directions of the two axes have no fixed interpretation.
+
+\begin{center}
+\includegraphics[width=0.72\linewidth]{python/review_outputs/task3/jupyter-kernel/figure_02_cell_04.png}
+
+Original cluster assignments projected onto the first two left singular vectors.
+\end{center}
+\end{answer}
+
+
+\section*{Task 3c)}
+\begin{answer}[19.5cm]
+For each $Z\in\{1,2,3\}$, we clustered the PCA scores $U_{[:,1:Z]}\Sigma_{[1:Z,1:Z]}$ into five groups. After matching the cluster labels to the original assignments, the agreement rates were 0.773, 0.972, and 0.986 for $Z=1,2,3$, respectively. The geographic maps reflect this progression: the one-component solution differs more visibly from the original clustering, whereas the two-component solution already produces very similar assignments. Adding a third component leads to a smaller improvement. This suggests that retaining more principal components preserves more of the structure captured by the original clustering. However, these agreement rates measure similarity between cluster assignments, not geographic accuracy or the validity of distinct climate regions.
+
+\begin{center}
+\includegraphics[width=0.93\linewidth]{python/review_outputs/task3/jupyter-kernel/figure_03_cell_05.png}
+
+Geographic assignments for PCA scores with $Z=1$ (left) and $Z=3$ (right).
+
+\includegraphics[width=0.62\linewidth]{python/review_outputs/task3/jupyter-kernel/figure_04_cell_06.png}
+
+Original assignments (left) and PCA-score assignments for $Z=2$ (right).
+\end{center}
+\end{answer}
+
+\newpage
+\input{ai-declaration.tex}
+
+\end{document}
